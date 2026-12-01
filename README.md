@@ -1,5 +1,7 @@
 # qontinui-hal-mcp
 
+Qontinui is a **software factory**: AI agents develop software autonomously and in parallel against a digital twin of the software-development process. It started as model-based GUI automation, and the [`qontinui`](https://github.com/qontinui/qontinui) library is the one repo that still does it. This server serves that origin capability: it exposes the library's hardware abstraction layer (HAL) to external agents.
+
 GhostDesk-compatible MCP server exposing qontinui's HAL (screen capture,
 mouse, keyboard) to external agents. Tool names mirror GhostDesk
 (`screen_shot`, `mouse_move`, `mouse_click`, `mouse_scroll`, `key_type`,
