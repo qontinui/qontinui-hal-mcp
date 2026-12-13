@@ -28,19 +28,19 @@ Trivial changes (typo fixes, single-line documentation tweaks) do not require a 
 
 ## Code style
 
-This repository follows the conventions documented in `CLAUDE.md` (project root). Highlights:
+This repository follows these conventions:
 
 - Edit existing files in preference to creating new ones; keep changes scoped to the task.
 - No comments unless the *why* is non-obvious. Don't narrate what well-named code already says.
 - No backwards-compatibility shims unless explicitly requested.
-- For Python: Black + ruff. For TypeScript/JavaScript: project's Prettier + ESLint config. For Rust: `cargo fmt` + `cargo clippy`.
-- Run the test suite before opening a PR. CI will reject unformatted or lint-failing code.
+- Format with `ruff format`, lint with `ruff check`, and type-check with `mypy src/` (strict mode, configured in `pyproject.toml`). All three are Poetry dev dependencies, so run them through `poetry run`; `poetry install` needs a `qontinui` checkout beside this one, because `pyproject.toml` takes it as a path dependency (`../qontinui`).
+- This repository has no CI workflow and no test suite yet (`pytest` is a dev dependency, but there is no `tests/` directory), so nothing checks a pull request automatically: run those three checks yourself before opening one. `pre-commit run --all-files` runs `ruff check --fix` and `mypy --strict`, but not `ruff format`.
 
 ## Submitting a change
 
 1. Fork the repository and create a feature branch.
 2. Make your change. Add tests where appropriate.
-3. Run the local checks (lint, format, tests) — the per-repo `README` documents the exact commands.
+3. Run the local checks (format, lint, type-check) — the Code style section above names the commands.
 4. Open a pull request against `main`. Describe the *why* in the PR body, not the *what* — the diff already shows the *what*.
 5. Sign the CLA as [`CLA.md`](CLA.md) §7 describes, if you have not signed it already.
 6. A maintainer will review. Expect feedback; we keep the bar high because every change becomes part of the shipped product.
