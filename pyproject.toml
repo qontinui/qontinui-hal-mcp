@@ -34,6 +34,7 @@ qontinui = { path = "../qontinui", develop = true, extras = ["ml"] }
 ruff = "^0.15"
 mypy = "^1.14"
 pytest = "^9"
+pre-commit = "^4.4"
 
 [[tool.poetry.source]]
 name = "pytorch-cu128"

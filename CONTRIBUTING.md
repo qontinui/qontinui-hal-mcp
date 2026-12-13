@@ -34,7 +34,7 @@ This repository follows these conventions:
 - No comments unless the *why* is non-obvious. Don't narrate what well-named code already says.
 - No backwards-compatibility shims unless explicitly requested.
 - Format with `ruff format`, lint with `ruff check`, and type-check with `mypy src/` (strict mode, configured in `pyproject.toml`). All three are Poetry dev dependencies, so run them through `poetry run`; `poetry install` needs a `qontinui` checkout beside this one, because `pyproject.toml` takes it as a path dependency (`../qontinui`).
-- This repository has no CI workflow and no test suite yet (`pytest` is a dev dependency, but there is no `tests/` directory), so no format, lint or type-check runs on a pull request automatically: run those three checks yourself before opening one. `pre-commit run --all-files` runs `ruff check --fix` and `mypy --strict`, but not `ruff format`.
+- This repository has no CI workflow and no test suite yet (`pytest` is a dev dependency, but there is no `tests/` directory), so no format, lint or type-check runs on a pull request automatically: run those three checks yourself before opening one. `poetry run pre-commit run --all-files` runs `ruff check --fix` and `mypy --strict`, but not `ruff format`.
 
 ## Submitting a change
 
