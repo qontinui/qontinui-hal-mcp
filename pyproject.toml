@@ -36,9 +36,25 @@ mypy = "^1.14"
 pytest = "^9"
 pre-commit = "^4.4"
 
+# Security floors for TRANSITIVE dependencies. Poetry does not pass a path dependency's
+# groups on to its consumers, so qontinui core's floors do not reach this lock, and
+# `poetry lock` keeps a locked version while it still fits. Optional: nothing here is
+# installed by default, but every group is resolved into poetry.lock. These are only the
+# floors this relock needed, not all of core's.
+[tool.poetry.group.security-floors]
+optional = true
+
+[tool.poetry.group.security-floors.dependencies]
+# huggingface-hub 2.x pulls both in: GHSA-8xx6-hgc6-gc2m, GHSA-7mj9-2mp8-4m2p,
+# GHSA-h4x7-gw46-3wm6 and GHSA-pf96-p4fj-6566, all fixed by 2.12.0. Kept at core's floor.
+httpcore2 = ">=2.18.1"
+httpx2 = ">=2.18.1"
+# GHSA-h35f-9h28-mq5c (fixed in 83.0.0), GHSA-xmj3-9gf7-h52w (fixed in 84.1.0).
+setuptools = ">=84.1.0"
+
 [[tool.poetry.source]]
-name = "pytorch-cu128"
-url = "https://download.pytorch.org/whl/cu128"
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu132"
 priority = "explicit"
 
 [build-system]
